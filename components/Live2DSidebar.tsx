@@ -3,8 +3,8 @@
 import React from 'react';
 import Live2DCanvas from './Live2DCanvas';
 import { useLive2DStore } from '@/store/live2dStore';
-import { useLive2d } from '@/hooks/useLive2d'; // ✅ Import the hook
-import { Smile, RefreshCw } from 'lucide-react'; // ✅ Import icons
+import { useLive2d } from '@/hooks/useLive2d';
+import { Smile, RefreshCw } from 'lucide-react';
 
 interface Live2DSidebarProps {
   initialPosition?: { x: number; y: number };
@@ -12,12 +12,10 @@ interface Live2DSidebarProps {
 }
 
 const Live2DSidebar: React.FC<Live2DSidebarProps> = ({
-  initialPosition = { x: 95, y: 369 },
-  initialScale = 0.23
+  initialPosition = { x: 100, y: 300 },
+  initialScale = 0.15
 }) => {
   const { resetAll, setPosition, setScale } = useLive2DStore();
-  
-  // ✅ Get expressions and the handler from your existing hook
   const { expressions, handleSetExpression } = useLive2d();
 
   const handleReset = () => {
@@ -25,7 +23,7 @@ const Live2DSidebar: React.FC<Live2DSidebarProps> = ({
     setPosition(initialPosition);
     setScale(initialScale);
 
-    // Direct manipulation for immediate update (Legacy support)
+    // Legacy support for immediate update
     // @ts-ignore
     if (window.live2dManager && window.live2dManager.getCurrentModel) {
       // @ts-ignore
@@ -46,51 +44,64 @@ const Live2DSidebar: React.FC<Live2DSidebarProps> = ({
   };
 
   return (
-    <div className="w-72 border-l border-gray-200 bg-white z-20 flex flex-col h-full shadow-xl shrink-0">
+    <div className="flex flex-row w-250 h-175 bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-200">
       
-      {/* 1. Canvas Container (Top Section) */}
-      <div className="flex-1 relative bg-gradient-to-b from-gray-50 to-white overflow-hidden">
+      {/* LEFT: Canvas Area */}
+      <div className="flex-1 relative bg-linear-to-b from-gray-50 to-white overflow-hidden">
         <Live2DCanvas
           width="100%"
           height="100%"
           initialPosition={initialPosition}
           initialScale={initialScale}
         />
+        <div className="absolute bottom-4 left-4 text-xs text-gray-400 pointer-events-none select-none">
+          Drag to move • Scroll to zoom
+        </div>
       </div>
 
-      {/* 2. Controls Container (Bottom Section) */}
-      <div className="p-4 bg-white border-t border-gray-100 flex flex-col gap-4">
+      {/* RIGHT: Controls */}
+      <div className="w-80 bg-white border-l border-gray-100 flex flex-col z-20">
         
-        {/* Reset Button */}
-        <button
-          onClick={handleReset}
-          className="w-full py-2.5 px-4 bg-white border border-gray-200 hover:border-green-400 text-gray-700 hover:text-green-600 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md flex items-center justify-center gap-2 font-medium text-sm group"
-        >
-          <RefreshCw size={16} className="group-hover:rotate-180 transition-transform duration-500" />
-          Reset Position
-        </button>
+        {/* Header */}
+        <div className="p-6 border-b border-gray-100">
+          <h2 className="text-lg font-bold text-gray-800">Live2D Control</h2>
+          <p className="text-xs text-gray-400 mt-1">Interactive Model Demo</p>
+        </div>
 
-        {/* Divider */}
-        <div className="h-px bg-gray-100 w-full" />
-
-        {/* Expressions Grid */}
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-wider">
-            <Smile size={14} />
-            <span>Expressions</span>
-          </div>
+        {/* Scrollable Content */}
+        <div className="p-6 flex-1 overflow-y-auto flex flex-col gap-6">
           
-          <div className="grid grid-cols-2 gap-2">
-            {expressions.map((exp) => (
-              <button
-                key={exp.name}
-                onClick={() => handleSetExpression(exp.name)}
-                className="px-3 py-2 text-xs font-medium text-gray-600 bg-gray-50 hover:bg-green-50 hover:text-green-700 rounded-lg border border-transparent hover:border-green-200 transition-all active:scale-95"
-              >
-                {exp.label.replace(/[\u{1F600}-\u{1F64F}]/gu, '').trim()} {/* Strip emoji for cleaner UI, optional */}
-              </button>
-            ))}
+          <button
+            onClick={handleReset}
+            className="w-full py-3 px-4 bg-white border border-gray-200 hover:border-blue-400 text-gray-600 hover:text-blue-600 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md flex items-center justify-center gap-2 font-medium group"
+          >
+            <RefreshCw size={18} className="group-hover:rotate-180 transition-transform duration-500" />
+            Reset State
+          </button>
+
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-wider">
+              <Smile size={14} />
+              <span>Expressions</span>
+            </div>
+            
+            <div className="grid grid-cols-2 gap-3">
+              {expressions.map((exp) => (
+                <button
+                  key={exp.name}
+                  onClick={() => handleSetExpression(exp.name)}
+                  className="px-2 py-3 text-xs font-medium text-gray-600 bg-gray-50 hover:bg-blue-50 hover:text-blue-700 rounded-lg border border-transparent hover:border-blue-200 transition-all active:scale-95 text-center"
+                >
+                  {exp.label.replace(/[\u{1F600}-\u{1F64F}]/gu, '').trim()}
+                </button>
+              ))}
+            </div>
           </div>
+        </div>
+        
+        {/* Footer */}
+        <div className="p-4 border-t border-gray-50 text-center">
+            <span className="text-[10px] text-gray-300">Powered by Cubism 4</span>
         </div>
       </div>
     </div>

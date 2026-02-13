@@ -25,7 +25,8 @@ export const useLive2d = () => {
     closeMouth,
     setIsDragging,
     setDragStart,
-    setEmotion
+    setEmotion,
+    resetAll // 👈 1. Get this from the store
   } = useLive2DStore();
 
   // Motions based on Murasame.model3.json
@@ -38,18 +39,18 @@ export const useLive2d = () => {
 
   // Expressions based on Murasame.model3.json
   const expressions: Expression[] = [
-    { name: 'HeartEyes_01', label: '😍 心心眼' },
-    { name: 'StarEyes_01', label: '🤩 星星眼' },
-    { name: 'SwirlyEyes_01', label: '😵 圈圈眼' },
-    { name: 'ChickenEyes_01', label: '🐔 鸡爪眼' },
-    { name: 'Angry_01', label: '😠 生气' },
-    { name: 'Sad_01_01', label: '😢 悲伤' },
-    { name: 'CatEars_01', label: '🐱 猫耳开关' },
-    { name: 'BunHair_01', label: '👧 丸子头' },
-    { name: 'Mic_01', label: '🎤 麦克风' },
-    { name: 'WhiteStockings_01', label: '🧦 白丝开关' },
-    { name: 'Collar_01', label: '👔 衣领开关' },
-    { name: 'Reset_01', label: '🔄 重置表情' },
+    { name: 'HeartEyes_01', label: '😍 Heart Eyes' },
+    { name: 'StarEyes_01', label: '🤩 Star Eyes' },
+    { name: 'SwirlyEyes_01', label: '😵 Swirly Eyes' },
+    { name: 'ChickenEyes_01', label: '🐔 Chicken Eyes' },
+    { name: 'Angry_01', label: '😠 Angry' },
+    { name: 'Sad_01_01', label: '😢 Sad' },
+    { name: 'CatEars_01', label: '🐱 Cat Ears' },
+    { name: 'BunHair_01', label: '👧 Bun Hair' },
+    { name: 'Mic_01', label: '🎤 Mic' },
+    { name: 'WhiteStockings_01', label: '🧦 Stockings' },
+    { name: 'Collar_01', label: '👔 Collar' },
+    { name: 'Reset_01', label: '🔄 Reset Face' },
   ];
 
   const handleMouthChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -58,7 +59,7 @@ export const useLive2d = () => {
   };
 
   const handleSetMotion = (motionName: string) => {
-    setEmotion(motionName); // Using setEmotion for motions too, since it's the available function
+    setEmotion(motionName);
   };
 
   const handleSetExpression = (expressionName: string) => {
@@ -100,6 +101,7 @@ export const useLive2d = () => {
     setScale,
     setMouthOpen,
     closeMouth,
+    resetAll,
 
     // Dragging actions
     setIsDragging,

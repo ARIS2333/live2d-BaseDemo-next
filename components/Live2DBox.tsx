@@ -1,5 +1,4 @@
 'use client';
-import React from 'react';
 import Live2DCanvas from './Live2DCanvas';
 import { useLive2d } from '../hooks/useLive2d';
 import { RefreshCw, Smile } from 'lucide-react';
@@ -14,9 +13,9 @@ export default function Live2DBox() {
   };
 
   return (
-    <div className="flex flex-col w-80 h-[700px] bg-white rounded-3xl shadow-2xl overflow-hidden border border-green-200">
+    <div className="flex flex-col w-80 h-175 bg-white rounded-3xl shadow-2xl overflow-hidden border border-green-200">
       {/* 模型区 */}
-      <div className="flex-1 relative bg-gradient-to-b from-green-50 to-white">
+      <div className="flex-1 relative bg-linear-to-b from-green-50 to-white">
         <Live2DCanvas />
       </div>
 
