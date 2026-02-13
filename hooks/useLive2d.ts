@@ -52,6 +52,15 @@ export const useLive2d = () => {
     { name: 'Collar_01', label: '👔 Collar' },
     { name: 'Reset_01', label: '🔄 Reset Face' },
   ];
+  
+  // Simple motions
+  const simpleMotions = [
+    { name: 'happy', label: '😊 Happy Motion' },
+    { name: 'sad', label: '😢 Sad Motion' },
+    { name: 'angry', label: '😠 Angry Motion' },
+    { name: 'surprised', label: '😲 Surprised Motion' },
+    { name: 'neutral', label: '😐 Neutral Motion' },
+  ];
 
   const handleMouthChange = (e: ChangeEvent<HTMLInputElement>) => {
     const value = parseFloat(e.target.value);
@@ -67,6 +76,10 @@ export const useLive2d = () => {
     setTimeout(() => {
       setEmotion(expressionName);
     }, 50);
+  };
+
+  const handlePlaySimpleMotion = (motionType: string) => {
+    playSimpleMotion(motionType);
   };
 
   // Dragging functionality
@@ -113,9 +126,11 @@ export const useLive2d = () => {
     // Other actions
     motions,
     expressions,
+    simpleMotions,
     handleMouthChange,
     handleSetMotion,
     handleSetExpression,
+    handlePlaySimpleMotion,
     handleZoom
   };
 };

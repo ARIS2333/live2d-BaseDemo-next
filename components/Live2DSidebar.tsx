@@ -4,7 +4,7 @@ import React from 'react';
 import Live2DCanvas from './Live2DCanvas';
 import { useLive2DStore } from '@/store/live2dStore';
 import { useLive2d } from '@/hooks/useLive2d';
-import { Smile, RefreshCw } from 'lucide-react';
+import { Smile, RefreshCw, Zap } from 'lucide-react';
 
 interface Live2DSidebarProps {
   initialPosition?: { x: number; y: number };
@@ -16,7 +16,7 @@ const Live2DSidebar: React.FC<Live2DSidebarProps> = ({
   initialScale = 0.15
 }) => {
   const { resetAll, setPosition, setScale } = useLive2DStore();
-  const { expressions, handleSetExpression } = useLive2d();
+  const { expressions, simpleMotions, handleSetExpression, handlePlaySimpleMotion } = useLive2d();
 
   const handleReset = () => {
     resetAll();
@@ -84,7 +84,7 @@ const Live2DSidebar: React.FC<Live2DSidebarProps> = ({
               <Smile size={14} />
               <span>Expressions</span>
             </div>
-            
+
             <div className="grid grid-cols-2 gap-3">
               {expressions.map((exp) => (
                 <button
@@ -93,6 +93,25 @@ const Live2DSidebar: React.FC<Live2DSidebarProps> = ({
                   className="px-2 py-3 text-xs font-medium text-gray-600 bg-gray-50 hover:bg-blue-50 hover:text-blue-700 rounded-lg border border-transparent hover:border-blue-200 transition-all active:scale-95 text-center"
                 >
                   {exp.label.replace(/[\u{1F600}-\u{1F64F}]/gu, '').trim()}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-wider">
+              <Zap size={14} />
+              <span>Simple Motions</span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              {simpleMotions.map((motion) => (
+                <button
+                  key={motion.name}
+                  onClick={() => handlePlaySimpleMotion(motion.name)}
+                  className="px-2 py-3 text-xs font-medium text-gray-600 bg-gray-50 hover:bg-purple-50 hover:text-purple-700 rounded-lg border border-transparent hover:border-purple-200 transition-all active:scale-95 text-center"
+                >
+                  {motion.label.replace(/[\u{1F600}-\u{1F64F}]/gu, '').trim()}
                 </button>
               ))}
             </div>

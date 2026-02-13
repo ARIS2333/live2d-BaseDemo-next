@@ -1,10 +1,10 @@
 'use client';
 import Live2DCanvas from './Live2DCanvas';
 import { useLive2d } from '../hooks/useLive2d';
-import { RefreshCw, Smile } from 'lucide-react';
+import { RefreshCw, Smile, Zap } from 'lucide-react';
 
 export default function Live2DBox() {
-  const { expressions, handleSetExpression, setPosition, setScale, resetAll } = useLive2d();
+  const { expressions, simpleMotions, handleSetExpression, handlePlaySimpleMotion, setPosition, setScale, resetAll } = useLive2d();
 
   const handleReset = () => {
     resetAll();
@@ -42,6 +42,24 @@ export default function Live2DBox() {
                 className="py-2 text-xs font-medium text-gray-600 bg-gray-50 hover:bg-green-50 hover:text-green-700 hover:border-green-200 border border-transparent rounded-lg transition-all"
               >
                 {exp.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase tracking-widest px-1">
+            <Zap size={12} />
+            Simple Motions
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            {simpleMotions.map((motion) => (
+              <button
+                key={motion.name}
+                onClick={() => handlePlaySimpleMotion(motion.name)}
+                className="py-2 text-xs font-medium text-gray-600 bg-gray-50 hover:bg-purple-50 hover:text-purple-700 hover:border-purple-200 border border-transparent rounded-lg transition-all"
+              >
+                {motion.label}
               </button>
             ))}
           </div>

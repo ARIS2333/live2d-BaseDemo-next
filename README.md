@@ -101,9 +101,39 @@ To support emotion categorization and randomization, follow these naming rules:
     *   Ensure the `Name` fields match the naming conventions above.
     *   **Note**: If these sections are missing from your `model3.json`, you must manually add them under `FileReferences`.
 
+### Customizing Simple Motions
+You can customize the simple motions by modifying the `playSimpleMotion` function in `public/static/live2d.js`. The function uses `setParameterValueById` to adjust model parameters for different motions:
+
+*   **Movements**: Use parameters like `ParamAngleX`, `ParamAngleY`, and `ParamAngleZ` to control head rotation
+    *   `ParamAngleX`: Tilt head left/right
+    *   `ParamAngleY`: Nod head up/down
+    *   `ParamAngleZ`: Rotate head clockwise/counterclockwise
+    
+To add custom motions, modify the switch statement in the `playSimpleMotion` function and add cases with appropriate parameter adjustments and timing:
+
+```javascript
+case 'custom_motion':
+    // Example: Custom motion combining head tilt and body shift
+    this.currentModel.internalModel.coreModel.setParameterValueById('ParamAngleX', 10);
+    this.currentModel.internalModel.coreModel.setParameterValueById('ParamBodyAngleX', -5);
+    
+    const customTimer = setTimeout(() => {
+        // Reset parameters to neutral position
+        this.currentModel.internalModel.coreModel.setParameterValueById('ParamAngleX', 0);
+        this.currentModel.internalModel.coreModel.setParameterValueById('ParamBodyAngleX', 0);
+        this.motionTimer = null;
+        this.clearEmotionEffects();
+    }, 1500); // Duration in milliseconds
+    
+    this.motionTimer = { type: 'timeout', id: customTimer };
+    break;
+```
+
 ## 🙏 Credits
 The Live2D implementation and control logic in this project are based on/referenced from Project N.E.K.O:
 https://github.com/Project-N-E-K-O/N.E.K.O
+
+However, I did a few modifications to their original code, so it is **NOT** identical.
 
 ## 📄 License
 MIT

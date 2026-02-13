@@ -133,6 +133,15 @@ function getMotionDuration() {
     }
 }
 
+// Function to play simple motion
+function playSimpleMotion(motionType) {
+    if (window.live2dManager) {
+        window.live2dManager.playSimpleMotion(motionType);
+    } else {
+        console.error('live2dManager not available');
+    }
+}
+
 // Handle window resize
 window.addEventListener('resize', () => {
     if (window.live2dManager && window.live2dManager.getPIXIApp()) {

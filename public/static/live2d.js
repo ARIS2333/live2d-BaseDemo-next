@@ -400,12 +400,12 @@ class Live2DManager {
                     break;
                 case 'angry':
                     // 轻微摇头
-                    this.currentModel.internalModel.coreModel.setParameterValueById('ParamAngleX', 5);
+                    this.currentModel.internalModel.coreModel.setParameterValueById('ParamAngleZ', 25);
                     setTimeout(() => {
-                        this.currentModel.internalModel.coreModel.setParameterValueById('ParamAngleX', -5);
+                        this.currentModel.internalModel.coreModel.setParameterValueById('ParamAngleZ', -25);
                     }, 400);
                     const angryTimer = setTimeout(() => {
-                        this.currentModel.internalModel.coreModel.setParameterValueById('ParamAngleX', 0);
+                        this.currentModel.internalModel.coreModel.setParameterValueById('ParamAngleZ', 0);
                         this.motionTimer = null;
                         this.clearEmotionEffects();
                     }, 800);
@@ -1192,6 +1192,7 @@ window.LanLan1 = window.LanLan1 || {};
 window.LanLan1.setEmotion = (emotion) => window.live2dManager.setEmotion(emotion);
 window.LanLan1.playExpression = (emotion) => window.live2dManager.playExpression(emotion);
 window.LanLan1.playMotion = (emotion) => window.live2dManager.playMotion(emotion);
+window.LanLan1.playSimpleMotion = (motionType) => window.live2dManager.playSimpleMotion(motionType);
 window.LanLan1.clearEmotionEffects = () => window.live2dManager.clearEmotionEffects();
 window.LanLan1.clearExpression = () => window.live2dManager.clearExpression();
 window.LanLan1.setMouth = (value) => window.live2dManager.setMouth(value);

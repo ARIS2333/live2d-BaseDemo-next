@@ -18,6 +18,7 @@ declare global {
     live2dManager: any;
     initializeLive2D: () => Promise<void>;
     setEmotion: (emotion: string) => void;
+    playSimpleMotion: (motionType: string) => void;
     setMouthOpen: (value: number) => void;
     closeMouth: () => void;
     REACT_APP: boolean;
@@ -44,7 +45,8 @@ const Live2DCanvas: React.FC<Live2DCanvasProps> = ({
     setScale,
     setIsDragging,
     setDragStart,
-    handleZoom
+    handleZoom,
+    playSimpleMotion
   } = useLive2d();
 
   // Helper to safely get model

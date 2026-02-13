@@ -29,6 +29,9 @@ interface Live2DState {
   
   // Expression function
   setEmotion: (emotion: string) => void;
+  
+  // Simple motion function
+  playSimpleMotion: (motionType: string) => void;
 }
 
 // Default values for position and scale
@@ -74,6 +77,19 @@ export const useLive2DStore = create<Live2DState>((set) => ({
       }
     } else {
       console.warn('setEmotion function not available');
+    }
+  },
+  
+  // Simple motion function
+  playSimpleMotion: (motionType: string) => {
+    if (typeof window !== 'undefined' && window.playSimpleMotion) {
+      try {
+        window.playSimpleMotion(motionType);
+      } catch (error) {
+        console.error('Error playing simple motion:', error);
+      }
+    } else {
+      console.warn('playSimpleMotion function not available');
     }
   }
 }));
