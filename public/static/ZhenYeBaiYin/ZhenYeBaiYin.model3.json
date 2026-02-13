@@ -1,0 +1,81 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "真夜白音.moc3",
+    "Textures": ["真夜白音.8192/texture_00.png"],
+    "Physics": "真夜白音.physics3.json",
+    "DisplayInfo": "真夜白音.cdi3.json",
+
+    "Expressions": [
+      {
+        "Name": "BunHair_01",
+        "File": "丸子头.exp3.json"
+      },
+      {
+        "Name": "SwirlyEyes_01",
+        "File": "圈圈眼.exp3.json"
+      },
+      {
+        "Name": "HeartEyes_01",
+        "File": "心心眼.exp3.json"
+      },
+      {
+        "Name": "Sad_01",
+        "File": "悲伤表情.exp3.json"
+      },
+      {
+        "Name": "Mic_01",
+        "File": "拿麦克风.exp3.json"
+      },
+      {
+        "Name": "StarEyes_01",
+        "File": "星星眼.exp3.json"
+      },
+      {
+        "Name": "CatEars_01",
+        "File": "猫耳.exp3.json"
+      },
+      {
+        "Name": "Angry_01",
+        "File": "生气表情.exp3.json"
+      },
+      {
+        "Name": "WhiteStockings_01",
+        "File": "白丝.exp3.json"
+      },
+      {
+        "Name": "Collar_01",
+        "File": "衣领.exp3.json"
+      },
+      {
+        "Name": "Reset_01",
+        "File": "重置.exp3.json"
+      },
+      {
+        "Name": "ChickenEyes_01",
+        "File": "鸡爪眼.exp3.json"
+      }
+    ],
+
+    "Motions": {
+      "idle": [
+        {
+          "File": "Idle.motion3.json",
+          "Interruptable": true
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": []
+    },
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": []
+    }
+  ]
+}
